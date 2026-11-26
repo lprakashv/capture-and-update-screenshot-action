@@ -1,0 +1,48 @@
+propose.sh
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-32
+README.md
+  s_1e04512fa3284d::t_b67ca4010ecd11 1-126
+LICENSE
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-21
+run.sh
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-29
+action.yml
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-85
+capture.js
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-64
+.gitignore
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-2
+schema.json
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-152
+.github/workflows/ci.yml
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-30
+test/screenshots.json
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-6
+publish.js
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-58
+package.json
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-21
+test/server.js
+  s_1e04512fa3284d::t_b67ca4010ecd11 5
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-4,6
+checks.js
+  s_1e04512fa3284d::t_d2cc2871a5d603 1-71
+package-lock.json
+  s_1e04512fa3284d::t_5f3b235df358c5 1-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f34c62b59e8f978a510ca4bed165879470d0a144",
+  "prompts": {},
+  "sessions": {
+    "s_1e04512fa3284d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21754-eba4-7960-a5ec-7b312e3bf09c",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Lalit Vatsal <lvatsal@splunk.com>"
+    }
+  }
+}
