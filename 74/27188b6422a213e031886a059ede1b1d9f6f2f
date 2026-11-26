@@ -1,0 +1,23 @@
+capture.js
+  s_1e04512fa3284d::t_9686f1b1da18c0 4,61
+checks.js
+  s_1e04512fa3284d::t_caa5a2c789b41f 72-89
+publish.js
+  s_1e04512fa3284d::t_9686f1b1da18c0 4,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7427188b6422a213e031886a059ede1b1d9f6f2f",
+  "prompts": {},
+  "sessions": {
+    "s_1e04512fa3284d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21754-eba4-7960-a5ec-7b312e3bf09c",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Lalit Vatsal <lvatsal@splunk.com>"
+    }
+  }
+}
