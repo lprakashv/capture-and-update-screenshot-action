@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, copyFile, lstat } from 'node:fs/promises';
 import { resolve, relative, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { realpathSync } from 'node:fs';
 import { validateConfig } from './capture.js';
 
 async function repositoryPath(root, path) {
@@ -51,7 +52,7 @@ export async function publish(config, root, screenshots, manifest) {
   if (manifest) await writeFile(manifest, [document, ...files].map(file => relative(root, file)).join('\0') + '\0');
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [config, root, screenshots, manifest] = process.argv.slice(2);
   if (!config || !root || !screenshots || !manifest) throw new Error('Usage: node publish.js <config.json> <repository> <screenshots> <manifest>');
   await publish(JSON.parse(await readFile(config, 'utf8')), root, screenshots, manifest);

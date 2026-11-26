@@ -69,3 +69,21 @@ test('rejects invalid capture modes and commands', async () => {
     assert.match(result.stderr, message);
   }
 });
+
+test('runs the command through a symbolic link', async () => {
+  const { mkdtemp, symlink, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const { spawnSync } = await import('node:child_process');
+  const directory = await mkdtemp(join(tmpdir(), 'screenshot-command-'));
+  try {
+    const link = join(directory, 'capture.js');
+    await symlink(fileURLToPath(new URL('./capture.js', import.meta.url)), link);
+    const result = spawnSync(process.execPath, [link], { encoding: 'utf8' });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /Usage: node capture.js/);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});

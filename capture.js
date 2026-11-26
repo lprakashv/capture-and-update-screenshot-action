@@ -1,6 +1,7 @@
 import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { realpathSync } from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { chromium } from 'playwright';
 
@@ -57,7 +58,7 @@ export async function capture(config, baseUrl, outputDirectory) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [configPath, baseUrl, outputDirectory] = process.argv.slice(2);
   if (!configPath || !baseUrl || !outputDirectory) throw new Error('Usage: node capture.js <config.json> <base-url> <output-directory>');
   await capture(JSON.parse(await readFile(configPath, 'utf8')), baseUrl, outputDirectory);
