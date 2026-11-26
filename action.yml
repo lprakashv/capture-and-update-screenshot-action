@@ -1,0 +1,85 @@
+name: Capture and update screenshots
+description: Capture configured pages and optionally propose updates to a Markdown section.
+inputs:
+  config:
+    description: JSON configuration path in the caller repository.
+    required: true
+  source:
+    description: repository to build and serve the checkout, or public for a deployed site.
+    default: repository
+  build-command:
+    description: Command to install dependencies and build the site.
+    default: ''
+  start-command:
+    description: Foreground command to serve a repository build.
+    default: ''
+  base-url:
+    description: Base URL for readiness and page paths.
+    required: true
+  ready-timeout:
+    description: Maximum seconds to wait for a repository server.
+    default: '60'
+  artifact-name:
+    description: Name of the uploaded screenshot artifact.
+    default: screenshots
+  publish:
+    description: Open a pull request with updated screenshots on pushes to publish-base.
+    default: 'false'
+  publish-base:
+    description: Branch to update through a pull request.
+    default: main
+  publish-branch:
+    description: Dedicated branch for screenshot updates.
+    default: screenshot-updates
+  token:
+    description: GitHub token for creating the update pull request.
+    default: ${{ github.token }}
+outputs:
+  directory:
+    description: Directory containing the captured PNG files on the runner.
+    value: ${{ steps.paths.outputs.directory }}
+runs:
+  using: composite
+  steps:
+    - name: Install screenshot tools
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci
+        npx playwright install --with-deps --only-shell chromium
+    - name: Prepare screenshot directory
+      id: paths
+      shell: bash
+      run: |
+        directory=$(mktemp -d "$RUNNER_TEMP/screenshot-capture.XXXXXX")
+        echo "directory=$directory" >> "$GITHUB_OUTPUT"
+    - name: Capture screenshots
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        SOURCE: ${{ inputs.source }}
+        BUILD_COMMAND: ${{ inputs.build-command }}
+        START_COMMAND: ${{ inputs.start-command }}
+        BASE_URL: ${{ inputs.base-url }}
+        CONFIG: ${{ inputs.config }}
+        READY_TIMEOUT: ${{ inputs.ready-timeout }}
+        OUTPUT_DIR: ${{ steps.paths.outputs.directory }}
+      run: bash "$ACTION_DIR/run.sh"
+    - name: Upload screenshots
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.paths.outputs.directory }}/*.png
+        if-no-files-found: error
+    - name: Propose screenshot updates
+      if: inputs.publish == 'true' && github.event_name == 'push' && github.ref == format('refs/heads/{0}', inputs.publish-base)
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        GH_TOKEN: ${{ inputs.token }}
+        BASE: ${{ inputs.publish-base }}
+        BRANCH: ${{ inputs.publish-branch }}
+        CONFIG: ${{ inputs.config }}
+        CAPTURE_COMMIT: ${{ github.sha }}
+        OUTPUT_DIR: ${{ steps.paths.outputs.directory }}
+      run: bash "$ACTION_DIR/propose.sh"

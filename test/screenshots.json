@@ -1,0 +1,6 @@
+{
+  "pages": [
+    { "name": "home", "path": "/", "waitFor": "h1" },
+    { "name": "details", "path": "/", "steps": [ { "action": "click", "selector": "a" }, { "action": "waitFor", "selector": "#details" } ] }
+  ]
+}

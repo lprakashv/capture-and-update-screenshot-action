@@ -1,0 +1,21 @@
+{
+  "name": "capture-and-update-screenshot-action",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "lint": "node --check capture.js && node --check publish.js && node --check checks.js && node --check test/server.js && bash -n run.sh && bash -n propose.sh",
+    "build": "node --check capture.js && node --check publish.js",
+    "run": "node capture.js",
+    "test": "node --test checks.js",
+    "coverage": "node --experimental-test-coverage --test checks.js"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "playwright": "1.56.1"
+  },
+  "version": "1.0.0",
+  "license": "MIT"
+}
